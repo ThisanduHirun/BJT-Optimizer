@@ -2,7 +2,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 #Load CSV file
-dataset = pd.read_csv(r'C:\Users\Thisandu\Documents\BJT-Optimizer\bjt_circuit_data.csv')
+dataset = pd.read_csv('bjt_circuit_data.csv')
 print (dataset.head()) #for check Data table is correct or not
 
 # Seperate Features and Targets
@@ -22,13 +22,13 @@ y_train_Rc = y_train['Calculated_Rc_kOhm']
 y_train_Rb = y_train['Calculated_Rb_kOhm']
 
 # 2. Build and Train the "Rc Expert" AI
-print("⏳ Training Rc Expert AI...")
+print(" Training Rc Expert AI...")
 model_Rc = RandomForestRegressor(n_estimators=150, random_state=69)
 model_Rc.fit(X_train, y_train_Rc)
 predictions_Rc = model_Rc.predict(X_test)
 
 # 3. Build and Train the "Rb Expert" AI
-print("⏳ Training Rb Expert AI...")
+print(" Training Rb Expert AI...")
 model_Rb = RandomForestRegressor(n_estimators=150, random_state=69)
 model_Rb.fit(X_train, y_train_Rb)
 predictions_Rb = model_Rb.predict(X_test)
